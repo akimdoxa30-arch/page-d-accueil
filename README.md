@@ -11,10 +11,12 @@ Site vitrine de IA-CQAROBOTE BELFORDE (page statique : HTML, CSS, JavaScript).
 - `vercel.json` : en-têtes de sécurité appliqués par Vercel
 - `robots.txt`, `sitemap.xml` : pour les moteurs de recherche
 
-## À faire après la première mise en ligne
+## Adresse du site
 
-Remplacer `ADRESSE-DU-SITE` par l'adresse réelle du site dans `index.html`, `sitemap.xml` et `robots.txt`
-(puis retirer les marques de commentaire autour de ces lignes).
+https://page-d-accueil-chi.vercel.app
+
+Publier une nouvelle version : `vercel deploy --prod` dans ce dossier.
+Si le site reçoit un nom de domaine, changer l'adresse dans `index.html`, `sitemap.xml` et `robots.txt`.
 
 ## Revenir en arrière en cas de problème
 

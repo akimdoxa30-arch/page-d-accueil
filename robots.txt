@@ -2,5 +2,4 @@
 User-agent: *
 Allow: /
 
-# À FAIRE après la mise en ligne : retirer le # et mettre l'adresse réelle
-# Sitemap: https://ADRESSE-DU-SITE/sitemap.xml
+Sitemap: https://page-d-accueil-chi.vercel.app/sitemap.xml

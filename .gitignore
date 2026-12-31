@@ -10,3 +10,6 @@ Desktop.ini
 # Secrets : ne jamais les enregistrer dans Git
 .env
 .env.*
+
+.vercel
+.env*
