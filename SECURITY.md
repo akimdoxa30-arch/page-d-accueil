@@ -1,6 +1,6 @@
 # Sécurité
 
-Ce dépôt contient le site vitrine de IA-CQAROBOTE BELFORDE : https://page-d-accueil-chi.vercel.app
+Ce dépôt contient le site vitrine de IA-CQAROBOTE BELFORDE : https://iacqabelforde.vercel.app
 
 Seule la version en ligne (branche `main`) est maintenue.
 

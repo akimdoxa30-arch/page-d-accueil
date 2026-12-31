@@ -13,7 +13,7 @@ Site vitrine de IA-CQAROBOTE BELFORDE (page statique : HTML, CSS, JavaScript).
 
 ## Adresse du site
 
-https://page-d-accueil-chi.vercel.app
+https://iacqabelforde.vercel.app
 
 Publier une nouvelle version : `vercel deploy --prod` dans ce dossier.
 Si le site reçoit un nom de domaine, changer l'adresse dans `index.html`, `sitemap.xml` et `robots.txt`.
