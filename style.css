@@ -203,6 +203,7 @@ a:focus-visible{
 
 /* Bouton secondaire : simple contour */
 .btn--contour{
+    background: transparent;    /* un <button> a un fond gris par défaut */
     border-color: var(--texte-discret);
     color: var(--texte);
 }
@@ -241,6 +242,8 @@ a:focus-visible{
 .logo-tete img{
     position: absolute;
     width: 240%;            /* agrandit l'image pour que la tête remplisse le cadre */
+    height: auto;           /* garde les proportions (sinon l'attribut height du HTML l'étire) */
+    max-width: none;
     left: -70%;
     top: -26%;
     mix-blend-mode: screen; /* rend le fond noir de l'image transparent */
@@ -859,6 +862,174 @@ a:focus-visible{
     color: var(--texte);
 }
 
+/* Liens du pied de page (confidentialité, cookies) */
+.pied-liens{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--e-2) var(--e-5);
+}
+
+.pied a,
+.lien-bouton{
+    color: var(--texte-2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.pied a:hover,
+.lien-bouton:hover{
+    color: var(--or-clair);
+}
+
+/* Bouton qui a l'apparence d'un lien */
+.lien-bouton{
+    padding: 6px 0;         /* zone de toucher plus haute pour le doigt */
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible{
+    outline: 2px solid var(--or);
+    outline-offset: 3px;
+}
+
+button.btn{
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* ===== BANDEAU DE CONSENTEMENT (mesure d'audience) ===== */
+
+.cookies{
+    position: fixed;        /* reste visible en bas de l'écran */
+    left: var(--e-4);
+    right: var(--e-4);
+    bottom: var(--e-4);
+    z-index: 20;
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: var(--e-4) var(--e-6);
+    padding: var(--e-4) var(--e-5);
+    background: var(--fond-avant);
+    border: 1px solid var(--bordure-forte);
+    border-radius: var(--rayon-carte);
+    box-shadow: var(--ombre-flottante);
+}
+
+.cookies-texte{
+    flex: 1;
+    color: var(--texte-3);
+    font-size: 14px;
+    letter-spacing: 0;
+}
+
+.cookies-texte a{
+    color: var(--or-clair);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.cookies-boutons{
+    display: flex;
+    gap: var(--e-2);
+    flex: none;
+}
+
+/* ===== PAGES SIMPLES : confidentialité et erreur 404 ===== */
+
+.page-texte{
+    max-width: 760px;
+    padding-top: var(--e-16);
+    padding-bottom: var(--e-section);
+}
+
+.page-texte > * + *{
+    margin-top: var(--e-4);
+}
+
+.page-texte h2{
+    margin-top: var(--e-10);
+    font-family: var(--police-titre);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.page-texte p,
+.page-texte li{
+    color: var(--texte-3);
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: 0;
+}
+
+/* Le petit libellé garde sa couleur dorée */
+.page-texte .libelle{
+    color: var(--or);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.page-texte ul{
+    list-style: disc;
+    padding-left: var(--e-6);
+}
+
+.page-texte li + li{
+    margin-top: var(--e-2);
+}
+
+.page-texte p a{
+    color: var(--or-clair);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.page-texte strong{
+    color: var(--texte);
+    font-weight: 500;
+}
+
+/* Page 404 : contenu centré au milieu de l'écran */
+.erreur{
+    min-height: calc(100vh - var(--hauteur-nav));
+    min-height: calc(100dvh - var(--hauteur-nav));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--e-5);
+    padding-top: var(--e-10);
+    padding-bottom: var(--e-10);
+    text-align: center;
+}
+
+.erreur-code{
+    color: var(--or);
+    font-family: var(--police-titre);
+    font-weight: 600;
+    font-size: clamp(72px, 20vw, 140px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.erreur .actions{
+    justify-content: center;
+}
+
+/* Barre du haut des pages simples : logo à gauche, bouton à droite */
+.nav-inner--simple{
+    grid-template-columns: 1fr auto;
+}
+
 /* ===== TABLETTE ===== */
 
 @media (max-width: 960px){
@@ -992,6 +1163,36 @@ a:focus-visible{
     .pied-inner{
         flex-direction: column;
         text-align: center;
+    }
+
+    /* Bandeau de consentement : texte au-dessus, deux boutons de même largeur */
+    .cookies{
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--e-2);
+        left: var(--e-2);
+        right: var(--e-2);
+        bottom: var(--e-2);
+        padding: var(--e-3);
+    }
+
+    .cookies-texte{
+        font-size: 13px;
+        line-height: 1.35;
+    }
+
+    .cookies-boutons .btn{
+        flex: 1;
+        padding: 8px 12px;
+    }
+
+    /* Accueil remonté : les boutons restent visibles à l'arrivée, au-dessus du bandeau */
+    .accueil{
+        padding-top: var(--e-6);
+    }
+
+    .accueil-texte > * + *{
+        margin-top: var(--e-4);
     }
 }
 

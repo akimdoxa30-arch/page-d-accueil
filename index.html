@@ -7,9 +7,44 @@
     <!-- Adapte la page à la largeur de l'écran (téléphone, tablette, ordinateur) -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Texte affiché dans l'onglet du navigateur -->
-    <title>IA-CQAROBOTE BELFORDE</title>
+    <title>IA-CQAROBOTE BELFORDE — Agents IA, applications et robotique en RDC</title>
     <!-- Description utilisée par les moteurs de recherche -->
     <meta name="description" content="IA-CQAROBOTE BELFORDE, entreprise basée en RDC : agents IA, applications web, mobile et desktop, jeux vidéo et robotique.">
+
+    <!-- Icône de l'onglet et de l'écran d'accueil du téléphone -->
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#0a0908">
+
+    <!-- Aperçu affiché quand le lien est partagé (WhatsApp, Facebook, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_CD">
+    <meta property="og:site_name" content="IA-CQAROBOTE BELFORDE">
+    <meta property="og:title" content="IA-CQAROBOTE BELFORDE — Agents IA, applications et robotique en RDC">
+    <meta property="og:description" content="Entreprise congolaise : agents IA, applications web, mobile et desktop, jeux vidéo et robotique.">
+    <meta name="twitter:card" content="summary">
+    <!-- À FAIRE après la mise en ligne : remplacer ADRESSE-DU-SITE par l'adresse réelle, puis retirer ce commentaire
+    <link rel="canonical" href="https://ADRESSE-DU-SITE/">
+    <meta property="og:url" content="https://ADRESSE-DU-SITE/">
+    <meta property="og:image" content="https://ADRESSE-DU-SITE/apple-touch-icon.png">
+    -->
+
+    <!-- Fiche d'identité de l'entreprise, lue par Google -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "IA-CQAROBOTE BELFORDE",
+        "description": "Agents IA, applications web, mobile et desktop, jeux vidéo et robotique.",
+        "address": { "@type": "PostalAddress", "addressCountry": "CD" },
+        "areaServed": "CD",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "telephone": "+243896655227",
+            "availableLanguage": "fr"
+        }
+    }
+    </script>
 
     <!-- Polices : Figtree (titres), Inter (texte), IBM Plex Mono (code) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,12 +55,6 @@
     <link rel="stylesheet" href="style.css">
     <!-- Script : "defer" attend que la page soit chargée avant de l'exécuter -->
     <script src="scripts.js" defer></script>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5Q2M9TWJ"></script>
- <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 </head>
 <body>
 
@@ -35,7 +64,7 @@
             <!-- Logo : tête de dragon du logo principal + nom de l'entreprise -->
             <a class="marque" href="#accueil">
                 <span class="logo-tete logo-tete--petit">
-                    <img src="logo/Logo principal@1x.png" alt="">
+                    <img src="logo/logo-petit.png" alt="" width="256" height="205">
                 </span>
                 <span>IA-CQAROBOTE BELFORDE</span>
             </a>
@@ -64,12 +93,11 @@
             <!-- Vidéo de fond, visible seulement dans cette section -->
             <div class="accueil-fond" aria-hidden="true">
                 <!--
-                    autoplay    : démarre toute seule
-                    muted       : sans son (obligatoire pour que autoplay fonctionne)
-                    loop        : recommence à la fin
-                    playsinline : reste dans la page sur téléphone
+                    La vidéo n'est pas téléchargée d'office : scripts.js la charge
+                    seulement sur grand écran (elle pèse 2,9 Mo, trop pour un forfait mobile).
+                    muted : sans son · loop : recommence · playsinline : reste dans la page
                 -->
-                <video class="bg-video" src="video/mixkit-rendering-of-a-black-hole-rotating-in-the-darkness-of-45020-hd-ready.mp4" autoplay muted loop playsinline></video>
+                <video class="bg-video" data-src="video/fond-accueil.mp4" preload="none" muted loop playsinline></video>
             </div>
 
             <div class="conteneur accueil-grille">
@@ -298,11 +326,11 @@
                 <!-- Emblème : le logo principal entouré du dragon chinois -->
                 <div class="embleme">
                     <!-- Dragon chinois enroulé en anneau (dessin SVG) -->
-                    <img class="embleme-dragon" src="logo/dragon.svg" alt="Dragon chinois doré enroulé autour du logo">
+                    <img class="embleme-dragon" src="logo/dragon.svg" alt="Dragon chinois doré enroulé autour du logo" width="600" height="600" loading="lazy">
                     <!-- Au centre : tête de dragon du logo principal + nom -->
                     <div class="embleme-centre">
                         <span class="logo-tete">
-                            <img src="logo/Logo principal@1x.png" alt="Logo IA-CQAROBOTE BELFORDE">
+                            <img src="logo/logo-principal.png" alt="Logo IA-CQAROBOTE BELFORDE" width="1200" height="960" loading="lazy">
                         </span>
                         <p class="embleme-nom">IA-CQAROBOTE</p>
                         <p class="embleme-sous-nom">Belforde</p>
@@ -317,8 +345,9 @@
                 <div class="carte carte--avant carte--contact">
                     <h2 class="titre">Parlons de votre projet</h2>
                     <p class="texte texte--grand">Un agent IA, une application, un jeu ou un robot : écrivez-nous.</p>
-                    <!--  adresse e-mail de l'entreprise -->
-                    <a class="btn btn--plein" href="mailto:iacqarobot09@gmail.com">Nous écrire</a>
+                    <!-- Adresse e-mail : assemblée par scripts.js pour que les robots de spam ne la lisent pas.
+                         Sans JavaScript, le bouton ouvre WhatsApp. -->
+                    <a class="btn btn--plein" href="https://wa.me/243896655227" data-courriel-nom="iacqarobot09" data-courriel-domaine="gmail.com">Nous écrire</a>
 
                     <!-- WhatsApp : ouvre une discussion avec le numéro de l'entreprise (+243 = RDC) -->
                     <a class="whatsapp" href="https://wa.me/243896655227" target="_blank" rel="noopener">
@@ -343,9 +372,13 @@
         <div class="conteneur pied-inner">
             <span class="marque">
                 <span class="logo-tete logo-tete--petit">
-                    <img src="logo/Logo principal@1x.png" alt="">
+                    <img src="logo/logo-petit.png" alt="" width="256" height="205">
                 </span>
                 <span>IA-CQAROBOTE BELFORDE</span>
+            </span>
+            <span class="pied-liens">
+                <a href="confidentialite.html">Politique de confidentialité</a>
+                <button class="lien-bouton" type="button" data-cookies>Gérer les cookies</button>
             </span>
             <span>République démocratique du Congo · © 2026</span>
         </div>

@@ -1,0 +1,6 @@
+# Tous les moteurs de recherche peuvent parcourir le site
+User-agent: *
+Allow: /
+
+# À FAIRE après la mise en ligne : retirer le # et mettre l'adresse réelle
+# Sitemap: https://ADRESSE-DU-SITE/sitemap.xml

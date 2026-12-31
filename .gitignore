@@ -1,0 +1,12 @@
+# Fichiers créés par Windows, macOS et les éditeurs
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+
+# Dossier créé par Vercel
+.vercel/
+
+# Secrets : ne jamais les enregistrer dans Git
+.env
+.env.*

@@ -25,28 +25,145 @@ if (nav && menuBouton) {
     });
 }
 
-// On récupère la vidéo de fond dans la page
+// ===== Vidéo de fond : chargée seulement quand c'est raisonnable =====
 const video = document.querySelector('.bg-video');
 
-// On vérifie que la vidéo existe bien avant de l'utiliser
-if (video) {
-    // On coupe le son : les navigateurs refusent la lecture automatique avec du son
-    video.muted = true;
-
-    // Si l'utilisateur a demandé moins d'animations, on laisse la vidéo en pause
+if (video && video.dataset.src) {
+    // Grand écran uniquement : sur téléphone, 2,9 Mo de vidéo coûtent cher en forfait
+    const grandEcran = window.matchMedia('(min-width: 961px)').matches;
+    // L'utilisateur a demandé moins d'animations
     const moinsAnimations = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // L'utilisateur a activé l'économie de données
+    const economie = navigator.connection && navigator.connection.saveData;
 
-    if (moinsAnimations) {
-        video.pause();
-    } else {
-        // On lance la lecture ; play() signale une erreur si le navigateur la bloque
+    if (grandEcran && !moinsAnimations && !economie) {
+        // On coupe le son : les navigateurs refusent la lecture automatique avec du son
+        video.muted = true;
+        video.src = video.dataset.src;
+
+        // play() signale une erreur si le navigateur bloque la lecture automatique
         video.play().catch(() => {
-            // Lecture automatique bloquée : on démarre au premier clic ou toucher
+            // On démarre alors au premier clic ou toucher
             const start = () => video.play().catch(() => {});
-
-            // { once: true } : l'écouteur ne sert qu'une seule fois puis se retire
             document.addEventListener('click', start, { once: true });
             document.addEventListener('touchstart', start, { once: true });
         });
     }
 }
+
+// ===== Adresse e-mail : assemblée ici pour que les robots de spam ne la trouvent pas dans la page =====
+document.querySelectorAll('[data-courriel-nom]').forEach((lien) => {
+    lien.href = 'mailto:' + lien.dataset.courrielNom + '@' + lien.dataset.courrielDomaine;
+});
+
+// ===== Mesure d'audience : uniquement avec l'accord du visiteur =====
+const GTM_ID = 'GTM-5Q2M9TWJ';              // identifiant public Google Tag Manager
+const CLE_CHOIX = 'choix-mesure-audience';  // nom sous lequel le choix est mémorisé
+const DUREE_CHOIX = 180 * 24 * 60 * 60 * 1000; // on redemande après 6 mois
+
+// Lit le choix mémorisé : 'accepte', 'refuse' ou null (pas encore de choix)
+function lireChoix() {
+    try {
+        const memo = JSON.parse(localStorage.getItem(CLE_CHOIX));
+        if (memo && Date.now() - memo.date < DUREE_CHOIX) return memo.choix;
+    } catch (e) {
+        // Stockage indisponible ou valeur illisible : on considère qu'il n'y a pas de choix
+    }
+    return null;
+}
+
+function memoriserChoix(choix) {
+    try {
+        localStorage.setItem(CLE_CHOIX, JSON.stringify({ choix: choix, date: Date.now() }));
+    } catch (e) {
+        // Navigation privée stricte : le choix ne vaut que pour cette visite
+    }
+}
+
+// Charge Google Tag Manager (une seule fois)
+let gtmCharge = false;
+function chargerGTM() {
+    if (gtmCharge) return;
+    gtmCharge = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+    document.head.appendChild(script);
+}
+
+// Efface les cookies de mesure Google déjà posés (quand le visiteur retire son accord)
+function effacerCookiesMesure() {
+    document.cookie.split(';').forEach((cookie) => {
+        const nom = cookie.split('=')[0].trim();
+        if (nom.startsWith('_ga') || nom.startsWith('_gid') || nom.startsWith('_gcl')) {
+            const fin = '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+            document.cookie = nom + fin;
+            document.cookie = nom + fin + '; domain=' + location.hostname;
+            document.cookie = nom + fin + '; domain=.' + location.hostname;
+        }
+    });
+}
+
+// Construit et affiche le bandeau de choix
+function afficherBandeau() {
+    if (document.querySelector('.cookies')) return;
+
+    const bandeau = document.createElement('section');
+    bandeau.className = 'cookies';
+    bandeau.setAttribute('aria-label', 'Choix sur la mesure d\'audience');
+
+    const texte = document.createElement('p');
+    texte.className = 'cookies-texte';
+    texte.append('Acceptez-vous la mesure de fréquentation du site par Google ? ');
+    const lien = document.createElement('a');
+    lien.href = 'confidentialite.html';
+    lien.textContent = 'En savoir plus';
+    texte.append(lien);
+
+    const boutons = document.createElement('div');
+    boutons.className = 'cookies-boutons';
+
+    const refuser = document.createElement('button');
+    refuser.type = 'button';
+    refuser.className = 'btn btn--contour';
+    refuser.textContent = 'Refuser';
+
+    const accepter = document.createElement('button');
+    accepter.type = 'button';
+    accepter.className = 'btn btn--plein';
+    accepter.textContent = 'Accepter';
+
+    boutons.append(refuser, accepter);
+    bandeau.append(texte, boutons);
+    document.body.append(bandeau);
+
+    accepter.addEventListener('click', () => {
+        memoriserChoix('accepte');
+        bandeau.remove();
+        chargerGTM();
+    });
+
+    refuser.addEventListener('click', () => {
+        const dejaCharge = gtmCharge;
+        memoriserChoix('refuse');
+        effacerCookiesMesure();
+        bandeau.remove();
+        // Si la mesure tournait déjà, on recharge la page pour l'arrêter vraiment
+        if (dejaCharge) location.reload();
+    });
+}
+
+// Au chargement : on applique le choix mémorisé, sinon on pose la question
+const choix = lireChoix();
+if (choix === 'accepte') {
+    chargerGTM();
+} else if (choix === null) {
+    afficherBandeau();
+}
+
+// Le bouton « Gérer les cookies » du pied de page permet de changer d'avis
+document.querySelectorAll('[data-cookies]').forEach((bouton) => {
+    bouton.addEventListener('click', afficherBandeau);
+});
