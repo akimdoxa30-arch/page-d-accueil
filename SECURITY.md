@@ -1,21 +1,13 @@
-# Security Policy
+# Sécurité
 
-## Supported Versions
+Ce dépôt contient le site vitrine de IA-CQAROBOTE BELFORDE : https://page-d-accueil-chi.vercel.app
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Seule la version en ligne (branche `main`) est maintenue.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Signaler un problème de sécurité
 
-## Reporting a Vulnerability
+Si vous découvrez une faille, merci de ne pas la publier dans une « issue » publique.
+Contactez-nous directement avec le bouton « Nous écrire » ou WhatsApp, en bas du site.
 
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Indiquez la page concernée, ce que vous avez observé et comment le reproduire.
+Nous accusons réception dès que possible et vous tenons informé de la correction.
