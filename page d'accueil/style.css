@@ -1,0 +1,1099 @@
+/* ==========================================================
+   IA-CQAROBOTE BELFORDE — feuille de style
+   Mise en page et mesures de la référence (cartes arrondies,
+   boutons en pilule, fenêtres de code), en noir et or.
+   ========================================================== */
+
+/* ----- Variables : nommées par rôle, réutilisées partout ----- */
+:root{
+    /* Fonds, du plus profond au plus clair */
+    --fond: #0a0908;            /* page (même noir que le fond du logo) */
+    --fond-carte: #12100c;      /* cartes */
+    --fond-avant: #1c170d;      /* carte mise en avant */
+
+    /* Textes */
+    --texte: #ffffff;           /* titres et texte principal */
+    --texte-2: #b9b4a6;         /* texte secondaire */
+    --texte-3: #d6d1c4;         /* descriptions */
+    --texte-discret: #8a8272;   /* commentaires de code, contours discrets */
+
+    /* Or */
+    --or: #ecc35f;              /* accent principal */
+    --or-clair: #fde9ad;
+    --or-fonce: #b07c22;
+
+    /* Bordures */
+    --bordure: #2a2416;
+    --bordure-forte: #3a301a;
+
+    /* Polices */
+    --police-titre: 'Figtree', system-ui, sans-serif;
+    --police-texte: 'Inter', system-ui, -apple-system, sans-serif;
+    --police-code: 'IBM Plex Mono', Consolas, monospace;
+
+    /* Tailles de texte */
+    --t-corps: 16px;
+    --t-sous-titre: 20px;
+    --t-titre-moyen: 36px;
+    --t-titre: 48px;
+    --t-geant: 64px;
+
+    /* Espacements (base 4px) */
+    --e-1: 4px;
+    --e-2: 8px;
+    --e-3: 12px;
+    --e-4: 16px;
+    --e-5: 20px;
+    --e-6: 24px;
+    --e-8: 32px;
+    --e-10: 40px;
+    --e-16: 64px;
+    --e-section: 80px;          /* espace entre les sections */
+
+    /* Arrondis */
+    --rayon-carte: 12px;
+    --rayon-pilule: 9999px;
+
+    /* Ombres */
+    --ombre: rgba(0, 0, 0, 0.5) 0 4px 30px 0;
+    --ombre-flottante: rgba(0, 0, 0, 0.34) 0 20px 35px 0, rgba(0, 0, 0, 0.25) 0 4px 13px 0;
+
+    --largeur-max: 1200px;
+    --hauteur-nav: 64px;
+}
+
+/* ----- Remise à zéro : supprime les marges par défaut du navigateur ----- */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* les bordures et le padding comptent dans la taille */
+}
+
+html{
+    scroll-behavior: smooth;                 /* défilement doux vers les sections */
+    scroll-padding-top: var(--hauteur-nav);  /* la barre du haut ne cache pas les titres */
+    -webkit-text-size-adjust: 100%;          /* l'iPhone ne grossit pas le texte en mode paysage */
+    text-size-adjust: 100%;
+}
+
+body{
+    background: var(--fond);
+    color: var(--texte);
+    font-family: var(--police-texte);
+    font-size: var(--t-corps);
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    overflow-x: hidden;     /* pas de défilement horizontal */
+    overflow-wrap: break-word;  /* un mot trop long passe à la ligne au lieu de dépasser */
+}
+
+a{
+    color: inherit;         /* les liens prennent la couleur du texte */
+    text-decoration: none;
+}
+
+ul{
+    list-style: none;       /* enlève les puces */
+}
+
+/* Contour visible quand on navigue au clavier (touche Tab) */
+a:focus-visible{
+    outline: 2px solid var(--or);
+    outline-offset: 3px;
+    border-radius: var(--e-1);
+}
+
+/* Conteneur centré, limité en largeur */
+.conteneur{
+    width: 100%;
+    max-width: var(--largeur-max);
+    margin: 0 auto;
+    padding: 0 var(--e-6);
+}
+
+/* Centre un élément seul sur sa ligne */
+.centre{
+    display: flex;
+    justify-content: center;
+    margin-top: var(--e-10);
+}
+
+/* ===== TEXTES ===== */
+
+/* Titre : Figtree, serré */
+.titre{
+    font-family: var(--police-titre);
+    font-weight: 500;
+    font-size: clamp(30px, 4.4vw, var(--t-titre));
+    line-height: 1.13;
+    letter-spacing: -0.02em;
+    text-wrap: balance;     /* répartit le titre sur des lignes équilibrées */
+}
+
+/* Très grand titre de l'accueil */
+.titre--xl{
+    font-size: clamp(38px, 5.4vw, var(--t-geant));
+    line-height: 1;
+}
+
+.titre--moyen{
+    font-size: clamp(28px, 3.4vw, var(--t-titre-moyen));
+}
+
+/* Paragraphe */
+.texte{
+    color: var(--texte-3);
+    font-weight: 300;       /* un texte fin se lit bien sur fond sombre */
+    font-size: 15px;
+}
+
+.texte--grand{
+    color: var(--texte-2);
+    font-size: 18px;
+    font-weight: 400;
+    max-width: 640px;
+}
+
+/* Petit libellé au-dessus d'un titre */
+.libelle{
+    color: var(--or);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+/* Pastille (ex. « Basée en RDC ») */
+.pastille{
+    display: inline-block;
+    padding: var(--e-1) var(--e-3);
+    border: 1px solid var(--bordure-forte);
+    border-radius: var(--rayon-pilule);
+    background: var(--fond-avant);
+    color: var(--or-clair);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+/* ===== BOUTONS (toujours en pilule) ===== */
+
+.btn{
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid transparent;
+    border-radius: var(--rayon-pilule);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-align: center;
+    white-space: nowrap;    /* le texte du bouton reste sur une ligne */
+    transition: background-color 0.2s, border-color 0.2s, filter 0.2s;
+}
+
+/* Bouton principal : pilule blanche, texte noir */
+.btn--plein{
+    background: #ffffff;
+    color: #050606;
+}
+
+.btn--plein:hover{
+    background: var(--or-clair);
+}
+
+/* Bouton secondaire : simple contour */
+.btn--contour{
+    border-color: var(--texte-discret);
+    color: var(--texte);
+}
+
+.btn--contour:hover{
+    border-color: var(--or);
+    background: rgba(236, 195, 95, 0.1);
+}
+
+/* Bouton d'accent : dégradé doré, utilisé une seule fois sur la page */
+.btn--accent{
+    background: linear-gradient(90deg, var(--or-fonce), var(--or));
+    color: #050606;
+}
+
+.btn--accent:hover{
+    filter: brightness(1.12);
+}
+
+/* Léger enfoncement au clic */
+.btn:active{
+    transform: translateY(1px);
+}
+
+/* ===== LOGO : tête de dragon recadrée dans le logo principal ===== */
+
+/* Cadre carré qui ne montre que la tête (le texte de l'image reste hors cadre) */
+.logo-tete{
+    position: relative;
+    display: block;
+    width: 46%;
+    aspect-ratio: 1;
+    overflow: hidden;
+}
+
+.logo-tete img{
+    position: absolute;
+    width: 240%;            /* agrandit l'image pour que la tête remplisse le cadre */
+    left: -70%;
+    top: -26%;
+    mix-blend-mode: screen; /* rend le fond noir de l'image transparent */
+}
+
+/* Dans l'emblème : bords fondus pour que le carré de l'image ne se voie pas */
+.embleme .logo-tete{
+    -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+}
+
+/* Version miniature pour le menu et le pied de page */
+.logo-tete--petit{
+    width: 32px;
+    flex: none;
+}
+
+/* Logo + nom côte à côte */
+.marque{
+    display: flex;
+    align-items: center;
+    gap: var(--e-2);
+    font-family: var(--police-titre);
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+}
+
+/* ===== BARRE DE NAVIGATION ===== */
+
+.nav{
+    position: sticky;       /* reste collée en haut pendant le défilement */
+    top: 0;
+    z-index: 10;
+    background: rgba(10, 9, 8, 0.9);
+    -webkit-backdrop-filter: blur(10px);    /* même effet sur les anciens iPhone */
+    backdrop-filter: blur(10px);    /* floute ce qui passe derrière */
+}
+
+/* Bouton du menu (trois traits) : caché sur ordinateur */
+.menu-bouton{
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;            /* assez grand pour un doigt */
+    height: 44px;
+    border: 1px solid var(--bordure-forte);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.menu-bouton:focus-visible{
+    outline: 2px solid var(--or);
+    outline-offset: 3px;
+}
+
+.menu-bouton span{
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--or);
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+/* Menu ouvert : les trois traits deviennent une croix */
+.nav--ouvert .menu-bouton span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+.nav--ouvert .menu-bouton span:nth-child(2){ opacity: 0; }
+.nav--ouvert .menu-bouton span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+
+/* Trois zones : logo à gauche, liens au centre, bouton à droite */
+.nav-inner{
+    max-width: var(--largeur-max);
+    height: var(--hauteur-nav);
+    margin: 0 auto;
+    padding: 0 var(--e-6);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: var(--e-6);
+}
+
+.nav-inner > .btn{
+    justify-self: end;      /* colle le bouton à droite */
+}
+
+.nav-liens{
+    display: flex;
+    gap: var(--e-6);
+}
+
+.nav-liens a{
+    color: var(--texte-2);
+    font-size: 15px;
+    letter-spacing: 0;
+    transition: color 0.2s;
+}
+
+.nav-liens a:hover{
+    color: var(--texte);
+}
+
+/* ===== ACCUEIL ===== */
+
+.accueil{
+    position: relative;
+    overflow: hidden;       /* coupe les fenêtres de code qui dépassent à droite */
+    padding: var(--e-section) 0;
+}
+
+/* Fond de l'accueil : vidéo + deux lueurs dorées */
+.accueil-fond{
+    position: absolute;
+    inset: 0;               /* équivaut à top, right, bottom, left = 0 */
+}
+
+/* Les lueurs sont posées par-dessus la vidéo */
+.accueil-fond::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(79.43% 95.88% at 38.94% -53.46%, rgba(236, 195, 95, 0.30), transparent),
+        radial-gradient(27.99% 22.08% at 72.13% 103.46%, rgba(176, 124, 34, 0.35), transparent),
+        linear-gradient(to bottom, transparent 60%, var(--fond)); /* fondu vers la page */
+}
+
+.bg-video{
+    display: block;         /* enlève le petit espace sous la vidéo */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;      /* remplit la zone sans déformer l'image */
+    opacity: 0.3;           /* assombrie pour garder le texte lisible */
+}
+
+/* Deux colonnes : texte à gauche, fenêtres de code à droite */
+.accueil-grille{
+    position: relative;     /* passe au-dessus du fond */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--e-16);
+}
+
+/* Les colonnes peuvent rétrécir : une longue ligne de code n'élargit plus la page */
+.accueil-grille > *{
+    min-width: 0;
+}
+
+/* Espace régulier entre les éléments de la colonne de texte */
+.accueil-texte > * + *{
+    margin-top: var(--e-6);
+}
+
+.actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-3);
+}
+
+/* ===== BLOC DE CODE, façon éditeur ===== */
+
+.code{
+    min-width: 0;           /* autorise le bloc à rétrécir dans une grille */
+    background: var(--fond-carte);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon-carte);
+}
+
+/* Nom du fichier */
+.code-entete{
+    padding: var(--e-3) var(--e-4);
+    border-bottom: 1px solid var(--bordure);
+    color: var(--texte-2);
+    font-size: 13px;
+    letter-spacing: 0;
+}
+
+.code pre{
+    padding: var(--e-4);
+    overflow-x: auto;       /* défilement interne si une ligne est trop longue */
+    color: var(--texte-3);
+    font-family: var(--police-code);
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    counter-reset: ligne;   /* remet le compteur de lignes à zéro */
+}
+
+.code code{
+    font-family: inherit;
+}
+
+/* Chaque ligne affiche son numéro */
+.ligne{
+    counter-increment: ligne;
+}
+
+.ligne::before{
+    content: counter(ligne);
+    display: inline-block;
+    width: 2ch;
+    margin-right: var(--e-4);
+    color: #6b5c36;
+    text-align: right;
+}
+
+/* Couleurs du code : mot-clé, chaîne, commentaire */
+.k{ color: var(--or); }
+.s{ color: var(--or-clair); }
+.c{ color: var(--texte-discret); }
+
+/* ===== FENÊTRES DE CODE SUPERPOSÉES (accueil) ===== */
+
+.fenetres{
+    position: relative;
+    height: 460px;
+}
+
+/* Chaque fenêtre est posée librement, inclinée, avec une ombre lourde */
+.fenetre{
+    position: absolute;
+    box-shadow: var(--ombre-flottante);
+}
+
+/* Fond : en haut à droite, dépasse vers le bord de la page */
+.fenetre--1{
+    top: 0;
+    left: 30%;
+    width: 400px;
+    transform: rotate(3deg);
+}
+
+/* Milieu : en bas à droite */
+.fenetre--2{
+    bottom: 0;
+    left: 36%;
+    width: 380px;
+    transform: rotate(-3deg);
+}
+
+/* Premier plan : à gauche, au centre */
+.fenetre--3{
+    top: 110px;
+    left: 0;
+    width: 440px;
+    max-width: 100%;
+    transform: rotate(-1.5deg);
+    background: var(--fond-avant);
+    border-color: var(--bordure-forte);
+}
+
+/* ===== SECTIONS ===== */
+
+.section{
+    padding: var(--e-section) 0;
+}
+
+/* En-tête de section : libellé, titre et texte centrés */
+.entete{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--e-4);
+    text-align: center;
+    margin-bottom: var(--e-10);
+}
+
+/* ===== CARTES ===== */
+
+/* Grille : 3 colonnes sur ordinateur */
+.grille{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--e-4);
+}
+
+.carte{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+    padding: var(--e-6);
+    background: var(--fond-carte);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon-carte);
+    transition: border-color 0.2s;
+}
+
+.grille .carte:hover{
+    border-color: var(--or-fonce);
+}
+
+/* Carte mise en avant : fond légèrement doré, bordure plus claire */
+.carte--avant{
+    padding: var(--e-8);
+    background: var(--fond-avant);
+    border-color: var(--bordure-forte);
+}
+
+.carte-titre{
+    font-size: var(--t-sous-titre);
+    font-weight: 500;
+    line-height: 1.38;
+}
+
+/* Icône au trait doré */
+.icone{
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--or);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Pilules de langages */
+.pilules{
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    margin-top: auto;       /* colle les pilules en bas de la carte */
+    padding-top: var(--e-2);
+}
+
+.pilules li{
+    padding: var(--e-1) var(--e-3);
+    border: 1px solid var(--bordure-forte);
+    border-radius: var(--rayon-pilule);
+    color: var(--or-clair);
+    font-family: var(--police-code);
+    font-size: 12px;
+    letter-spacing: 0;
+}
+
+/* ===== TECHNOLOGIES : texte à gauche, tuiles à droite ===== */
+
+.techno{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--e-16);
+    padding: var(--e-10);
+}
+
+.techno-texte > * + *{
+    margin-top: var(--e-4);
+}
+
+/* Grille de tuiles carrées : 4 colonnes */
+.tuiles{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--e-3);
+}
+
+.tuiles li{
+    aspect-ratio: 1;        /* tuile carrée */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--e-1);
+    background: linear-gradient(160deg, #241d0f, var(--fond-carte));
+    border: 1px solid var(--bordure-forte);
+    border-radius: var(--rayon-carte);
+    color: var(--or-clair);
+    font-family: var(--police-code);
+    font-size: 13px;
+    letter-spacing: 0;
+    text-align: center;
+}
+
+/* ===== OFFRES ===== */
+
+.grille--offres{
+    align-items: stretch;
+}
+
+.offre{
+    gap: var(--e-5);
+    padding: var(--e-6);
+}
+
+/* « Sur devis » à la place d'un prix */
+.prix{
+    font-family: var(--police-titre);
+    font-weight: 500;
+    font-size: var(--t-titre);
+    line-height: 1.13;
+}
+
+/* Pastille dans le coin de la carte mise en avant */
+.pastille--coin{
+    position: absolute;
+    top: var(--e-6);
+    right: var(--e-6);
+    background: linear-gradient(90deg, var(--or-fonce), var(--or));
+    border-color: transparent;
+    color: #050606;
+}
+
+/* Liste à coches */
+.coches{
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+    margin-bottom: auto;    /* pousse le bouton en bas de la carte */
+}
+
+.coches li{
+    position: relative;
+    padding-left: var(--e-6);
+    color: var(--texte-3);
+    font-size: 14px;
+}
+
+/* La coche est dessinée avec deux bordures tournées */
+.coches li::before{
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 5px;
+    width: 5px;
+    height: 9px;
+    border: solid var(--or);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+}
+
+.offre .btn{
+    margin-top: var(--e-2);
+}
+
+/* ===== EMBLÈME : le logo entouré du dragon chinois ===== */
+
+.embleme{
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+    container-type: inline-size;    /* permet des tailles proportionnelles à l'emblème (cqw) */
+}
+
+/* Le dragon remplit tout le carré */
+.embleme-dragon{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Logo et nom, centrés dans l'anneau formé par le dragon */
+.embleme-centre{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 54%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.embleme-nom{
+    color: var(--or);
+    font-family: var(--police-titre);
+    font-weight: 600;
+    font-size: 6cqw;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.embleme-sous-nom{
+    color: var(--or-clair);
+    font-size: 3cqw;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    margin-right: -0.5em;   /* compense l'espace après la dernière lettre */
+    margin-top: 1cqw;
+}
+
+/* ===== CONTACT ===== */
+
+.carte--contact{
+    align-items: center;
+    gap: var(--e-6);
+    padding: var(--e-section) var(--e-6);
+    text-align: center;
+}
+
+/* Bouton WhatsApp : noir et or, avec des ondes dorées animées */
+
+.whatsapp{
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-4);
+    margin-top: var(--e-4);
+    padding: var(--e-3) var(--e-6) var(--e-3) var(--e-3);
+    border: 1px solid var(--or-fonce);
+    border-radius: var(--rayon-pilule);
+    background: #000000;
+    color: var(--or);
+    text-align: left;
+    text-decoration: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.whatsapp:hover,
+.whatsapp:focus-visible{
+    border-color: var(--or-clair);
+    box-shadow: rgba(236, 195, 95, 0.35) 0 0 24px 0;
+    transform: translateY(-2px);
+}
+
+/* Rond doré qui porte le logo */
+.whatsapp-rond{
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--or-clair), var(--or) 45%, var(--or-fonce));
+    color: #000000;
+}
+
+/* Deux ondes dorées qui s'élargissent autour du rond */
+.whatsapp-rond::before,
+.whatsapp-rond::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--or);
+    border-radius: 50%;
+    animation: whatsapp-onde 2.4s ease-out infinite;
+}
+
+.whatsapp-rond::after{
+    animation-delay: 1.2s;
+}
+
+/* Le logo se balance comme un téléphone qui sonne */
+.whatsapp-icone{
+    width: 28px;
+    height: 28px;
+    animation: whatsapp-sonne 2.4s ease-in-out infinite;
+}
+
+.whatsapp-texte{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.whatsapp-libelle{
+    color: var(--or-clair);
+    font-size: 13px;
+}
+
+.whatsapp-numero{
+    font-family: var(--police-titre);
+    font-size: var(--t-sous-titre);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+@keyframes whatsapp-onde{
+    0%{
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    100%{
+        transform: scale(1.9);
+        opacity: 0;
+    }
+}
+
+@keyframes whatsapp-sonne{
+    0%, 60%, 100%{
+        transform: rotate(0deg);
+    }
+    10%, 30%, 50%{
+        transform: rotate(-12deg);
+    }
+    20%, 40%{
+        transform: rotate(12deg);
+    }
+}
+
+/* ===== PIED DE PAGE ===== */
+
+.pied{
+    border-top: 1px solid var(--bordure);
+    padding: var(--e-6) 0;
+    color: var(--texte-2);
+    font-size: 13px;
+    letter-spacing: 0;
+}
+
+.pied-inner{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-4);
+}
+
+.pied .marque{
+    color: var(--texte);
+}
+
+/* ===== TABLETTE ===== */
+
+@media (max-width: 960px){
+    /* Accueil sur une colonne : texte puis code */
+    .accueil-grille{
+        grid-template-columns: 1fr;
+        gap: var(--e-10);
+    }
+
+    /* Une seule fenêtre de code, droite et dans la page */
+    .fenetres{
+        height: auto;
+    }
+
+    .fenetre--1,
+    .fenetre--2{
+        display: none;
+    }
+
+    .fenetre--3{
+        position: static;
+        width: 100%;
+        max-width: 520px;
+        transform: none;
+    }
+
+    .grille{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Les offres s'empilent */
+    .grille--offres{
+        grid-template-columns: 1fr;
+    }
+
+    .techno{
+        grid-template-columns: 1fr;
+        gap: var(--e-8);
+    }
+
+    /* Menu : logo à gauche, bouton de contact et bouton du menu à droite */
+    .nav-inner{
+        grid-template-columns: 1fr auto auto;
+        gap: var(--e-3);
+    }
+
+    .menu-bouton{
+        display: flex;
+    }
+
+    /* Les liens deviennent un panneau déroulant sous la barre, fermé par défaut */
+    .nav-liens{
+        display: none;
+        position: absolute;
+        top: var(--hauteur-nav);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: var(--e-2) var(--e-6) var(--e-4);
+        background: var(--fond);
+        border-bottom: 1px solid var(--bordure-forte);
+        box-shadow: var(--ombre);
+    }
+
+    .nav--ouvert .nav-liens{
+        display: flex;
+    }
+
+    .nav-liens a{
+        padding: var(--e-3) 0;
+        border-bottom: 1px solid var(--bordure);
+        font-size: 16px;
+    }
+
+    .nav-liens a:last-child{
+        border-bottom: 0;
+    }
+}
+
+/* ===== TÉLÉPHONE ===== */
+
+@media (max-width: 640px){
+    :root{
+        --e-section: 56px;  /* sections plus rapprochées */
+    }
+
+    /* Dans le menu, le logo seul suffit : on masque le nom */
+    .nav .marque > span:last-child{
+        display: none;
+    }
+
+    .grille{
+        grid-template-columns: 1fr;
+    }
+
+    .tuiles{
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .tuiles li{
+        font-size: 12px;
+    }
+
+    .carte--avant,
+    .techno{
+        padding: var(--e-6);
+    }
+
+    .carte--contact{
+        padding: var(--e-10) var(--e-6);
+    }
+
+    .texte--grand{
+        font-size: 16px;
+    }
+
+    .code pre{
+        font-size: 12px;
+    }
+
+    .entete{
+        margin-bottom: var(--e-8);
+    }
+
+    .prix{
+        font-size: var(--t-titre-moyen);
+    }
+
+    /* Pied de page : les deux lignes centrées l'une sous l'autre */
+    .pied-inner{
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* ===== PETIT TÉLÉPHONE (écrans étroits, jusqu'à 320px de large) ===== */
+
+@media (max-width: 420px){
+    /* Marges latérales réduites pour gagner de la place */
+    .conteneur,
+    .nav-inner{
+        padding-left: var(--e-4);
+        padding-right: var(--e-4);
+    }
+
+    .nav-liens{
+        padding-left: var(--e-4);
+        padding-right: var(--e-4);
+    }
+
+    .nav-inner > .btn{
+        padding: 8px 14px;
+        font-size: 14px;
+    }
+
+    .titre{
+        font-size: 26px;
+    }
+
+    .titre--xl{
+        font-size: 32px;
+    }
+
+    /* Les deux boutons de l'accueil prennent toute la largeur */
+    .actions .btn{
+        flex: 1 1 100%;
+    }
+
+    .carte,
+    .carte--avant,
+    .techno{
+        padding: var(--e-5) var(--e-4);
+    }
+
+    /* Tuiles sur 2 colonnes, moins hautes : les noms longs tiennent dedans */
+    .tuiles{
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--e-2);
+    }
+
+    .tuiles li{
+        aspect-ratio: auto;
+        padding: var(--e-3) var(--e-1);
+    }
+
+    /* La pastille « La plus demandée » passe au-dessus du titre au lieu de le recouvrir */
+    .pastille--coin{
+        position: static;
+        align-self: flex-start;
+    }
+
+    .carte--contact{
+        padding: var(--e-8) var(--e-4);
+    }
+
+    /* Bouton WhatsApp plus compact */
+    .whatsapp{
+        gap: var(--e-3);
+        padding: var(--e-2) var(--e-4) var(--e-2) var(--e-2);
+    }
+
+    .whatsapp-rond{
+        width: 44px;
+        height: 44px;
+    }
+
+    .whatsapp-icone{
+        width: 24px;
+        height: 24px;
+    }
+
+    .whatsapp-libelle{
+        font-size: 12px;
+    }
+
+    .whatsapp-numero{
+        font-size: 17px;
+    }
+}
+
+/* ===== ACCESSIBILITÉ : respecte le réglage « réduire les animations » ===== */
+
+@media (prefers-reduced-motion: reduce){
+    html{
+        scroll-behavior: auto;
+    }
+
+    *{
+        transition: none !important;
+    }
+
+    .whatsapp-rond::before,
+    .whatsapp-rond::after,
+    .whatsapp-icone{
+        animation: none;
+    }
+}

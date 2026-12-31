@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<!-- Page de présentation de l'entreprise IA-CQAROBOTE BELFORDE -->
+<html lang="fr">
+<head>
+    <!-- Encodage des caractères (accents français) -->
+    <meta charset="UTF-8">
+    <!-- Adapte la page à la largeur de l'écran (téléphone, tablette, ordinateur) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Texte affiché dans l'onglet du navigateur -->
+    <title>IA-CQAROBOTE BELFORDE</title>
+    <!-- Description utilisée par les moteurs de recherche -->
+    <meta name="description" content="IA-CQAROBOTE BELFORDE, entreprise basée en RDC : agents IA, applications web, mobile et desktop, jeux vidéo et robotique.">
+
+    <!-- Polices : Figtree (titres), Inter (texte), IBM Plex Mono (code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&family=IBM+Plex+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Feuille de style : mise en forme de la page -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Script : "defer" attend que la page soit chargée avant de l'exécuter -->
+    <script src="scripts.js" defer></script>
+</head>
+<body>
+
+    <!-- ===== BARRE DE NAVIGATION (reste collée en haut) ===== -->
+    <header class="nav">
+        <div class="nav-inner">
+            <!-- Logo : tête de dragon du logo principal + nom de l'entreprise -->
+            <a class="marque" href="#accueil">
+                <span class="logo-tete logo-tete--petit">
+                    <img src="logo/Logo principal@1x.png" alt="">
+                </span>
+                <span>IA-CQAROBOTE BELFORDE</span>
+            </a>
+
+            <!-- Liens vers les sections de la page, centrés -->
+            <nav class="nav-liens" id="menu" aria-label="Navigation principale">
+                <a href="#domaines">Domaines</a>
+                <a href="#technologies">Technologies</a>
+                <a href="#offres">Offres</a>
+                <a href="#a-propos">À propos</a>
+            </nav>
+
+            <a class="btn btn--plein" href="#contact">Nous contacter</a>
+
+            <!-- Bouton du menu (trois traits) : visible seulement sur téléphone et tablette -->
+            <button class="menu-bouton" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===== ACCUEIL ===== -->
+        <section class="accueil" id="accueil">
+            <!-- Vidéo de fond, visible seulement dans cette section -->
+            <div class="accueil-fond" aria-hidden="true">
+                <!--
+                    autoplay    : démarre toute seule
+                    muted       : sans son (obligatoire pour que autoplay fonctionne)
+                    loop        : recommence à la fin
+                    playsinline : reste dans la page sur téléphone
+                -->
+                <video class="bg-video" src="video/mixkit-rendering-of-a-black-hole-rotating-in-the-darkness-of-45020-hd-ready.mp4" autoplay muted loop playsinline></video>
+            </div>
+
+            <div class="conteneur accueil-grille">
+                <!-- Colonne gauche : présentation -->
+                <div class="accueil-texte">
+                    <p class="pastille">Basée en RDC</p>
+                    <h1 class="titre titre--xl">Des agents IA, des logiciels et des robots</h1>
+                    <p class="texte texte--grand">
+                        IA-CQAROBOTE BELFORDE est une entreprise de République
+                        démocratique du Congo. Nous développons des agents IA,
+                        des applications web, mobile et desktop, des jeux vidéo
+                        et des solutions de robotique.
+                    </p>
+                    <div class="actions">
+                        <a class="btn btn--plein" href="#domaines">Nos domaines</a>
+                        <a class="btn btn--contour" href="#contact">Nous contacter</a>
+                    </div>
+                </div>
+
+                <!-- Colonne droite : trois fenêtres de code superposées (décor) -->
+                <div class="fenetres" aria-hidden="true">
+
+                    <!-- Fenêtre du fond : robotique en C++ -->
+                    <figure class="code fenetre fenetre--1">
+                        <figcaption class="code-entete">robot.cpp</figcaption>
+<pre><code><span class="ligne"><span class="c">// Avancer jusqu'à l'obstacle</span></span>
+<span class="ligne"><span class="k">void</span> avancer(Robot&amp; r) {</span>
+<span class="ligne">    <span class="k">while</span> (r.distance() &gt; 20) {</span>
+<span class="ligne">        r.moteurs(0.6);</span>
+<span class="ligne">    }</span>
+<span class="ligne">    r.stop();</span>
+<span class="ligne">}</span></code></pre>
+                    </figure>
+
+                    <!-- Fenêtre du milieu : application mobile en Kotlin -->
+                    <figure class="code fenetre fenetre--2">
+                        <figcaption class="code-entete">app.kt</figcaption>
+<pre><code><span class="ligne"><span class="c">// Écran d'accueil</span></span>
+<span class="ligne"><span class="k">fun</span> Accueil() {</span>
+<span class="ligne">    Text(<span class="s">"Bonjour"</span>)</span>
+<span class="ligne">    Button(onClick = { ouvrir() }) {</span>
+<span class="ligne">        Text(<span class="s">"Démarrer"</span>)</span>
+<span class="ligne">    }</span>
+<span class="ligne">}</span></code></pre>
+                    </figure>
+
+                    <!-- Fenêtre du premier plan : agent IA en Python -->
+                    <figure class="code fenetre fenetre--3">
+                        <figcaption class="code-entete">agent.py</figcaption>
+<pre><code><span class="ligne"><span class="c"># Un agent IA minimal</span></span>
+<span class="ligne"><span class="k">from</span> outils <span class="k">import</span> chercher, repondre</span>
+<span class="ligne"></span>
+<span class="ligne"><span class="k">def</span> agent(question):</span>
+<span class="ligne">    contexte = chercher(question)</span>
+<span class="ligne">    <span class="k">return</span> repondre(question, contexte)</span>
+<span class="ligne"></span>
+<span class="ligne">print(agent(<span class="s">"Bonjour !"</span>))</span></code></pre>
+                    </figure>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== DOMAINES ===== -->
+        <section class="section" id="domaines">
+            <div class="conteneur">
+                <div class="entete">
+                    <p class="libelle">Domaines</p>
+                    <h2 class="titre">Ce que nous développons</h2>
+                    <p class="texte texte--grand">Six domaines, et pour chacun les langages de programmation que nous utilisons.</p>
+                </div>
+
+                <!-- Grille de cartes : une carte par domaine -->
+                <div class="grille">
+
+                    <article class="carte">
+                        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>
+                        <h3 class="carte-titre">Agents IA</h3>
+                        <p class="texte">Des assistants intelligents qui comprennent une demande, raisonnent et agissent pour vous.</p>
+                        <ul class="pilules" aria-label="Langages">
+                            <li>Python</li><li>TypeScript</li>
+                        </ul>
+                    </article>
+
+                    <article class="carte">
+                        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+                        <h3 class="carte-titre">Web</h3>
+                        <p class="texte">Des sites et des applications web rapides, clairs et adaptés à tous les écrans.</p>
+                        <ul class="pilules" aria-label="Langages">
+                            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li>
+                        </ul>
+                    </article>
+
+                    <article class="carte">
+                        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg>
+                        <h3 class="carte-titre">Mobile</h3>
+                        <p class="texte">Des applications pour Android et iPhone, pensées pour un usage quotidien.</p>
+                        <ul class="pilules" aria-label="Langages">
+                            <li>Kotlin</li><li>Swift</li><li>Dart</li>
+                        </ul>
+                    </article>
+
+                    <article class="carte">
+                        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+                        <h3 class="carte-titre">Desktop</h3>
+                        <p class="texte">Des logiciels pour ordinateur, robustes et capables de travailler sans connexion.</p>
+                        <ul class="pilules" aria-label="Langages">
+                            <li>C#</li><li>Java</li><li>C++</li>
+                        </ul>
+                    </article>
+
+                    <article class="carte">
+                        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M7 10.5v3M5.5 12h3M15.5 11h.01M18 13h.01"/></svg>
+                        <h3 class="carte-titre">Jeux vidéo</h3>
+                        <p class="texte">Des jeux conçus de l'idée au produit fini : mécaniques, univers et programmation.</p>
+                        <ul class="pilules" aria-label="Langages">
+                            <li>C#</li><li>C++</li>
+                        </ul>
+                    </article>
+
+                    <article class="carte">
+                        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V4M9.5 13h.01M14.5 13h.01M9.5 16h5M2.5 12v3M21.5 12v3"/><circle cx="12" cy="3.5" r="1"/></svg>
+                        <h3 class="carte-titre">Robotique</h3>
+                        <p class="texte">Des robots programmés pour percevoir leur environnement et exécuter des tâches précises.</p>
+                        <ul class="pilules" aria-label="Langages">
+                            <li>C++</li><li>Python</li>
+                        </ul>
+                    </article>
+
+                </div>
+
+                <!-- Bouton d'accent en dégradé doré : un seul sur toute la page -->
+                <div class="centre">
+                    <a class="btn btn--accent" href="#technologies">Voir toutes nos technologies</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TECHNOLOGIES ===== -->
+        <section class="section" id="technologies">
+            <div class="conteneur">
+                <!-- Grande carte mise en avant : texte à gauche, tuiles à droite -->
+                <div class="carte carte--avant techno">
+                    <div class="techno-texte">
+                        <p class="libelle">Technologies</p>
+                        <h2 class="titre titre--moyen">Le bon langage pour chaque projet</h2>
+                        <p class="texte texte--grand">Nous choisissons le langage selon le besoin : rapidité, plateforme visée, matériel utilisé.</p>
+                    </div>
+
+                    <!-- Grille de tuiles carrées : une par langage -->
+                    <ul class="tuiles" aria-label="Langages de programmation">
+                        <li>Python</li><li>TypeScript</li><li>JavaScript</li><li>HTML</li>
+                        <li>CSS</li><li>PHP</li><li>Kotlin</li><li>Swift</li>
+                        <li>Dart</li><li>C#</li><li>Java</li><li>C++</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== OFFRES ===== -->
+        <!-- À FAIRE : corriger les intitulés et le contenu des trois offres -->
+        <section class="section" id="offres">
+            <div class="conteneur">
+                <div class="entete">
+                    <p class="libelle">Offres</p>
+                    <h2 class="titre">Trois façons de travailler avec nous</h2>
+                    <p class="texte texte--grand">Chaque projet est différent : le prix est établi sur devis, après étude de votre besoin.</p>
+                </div>
+
+                <div class="grille grille--offres">
+
+                    <article class="carte offre">
+                        <h3 class="carte-titre">Logiciel</h3>
+                        <p class="prix">Sur devis</p>
+                        <ul class="coches">
+                            <li>Application web, mobile ou desktop</li>
+                            <li>Maquette validée avant le développement</li>
+                            <li>Mise en service et prise en main</li>
+                        </ul>
+                        <a class="btn btn--plein" href="#contact">Demander un devis</a>
+                    </article>
+
+                    <!-- Carte du milieu : mise en avant -->
+                    <article class="carte carte--avant offre">
+                        <p class="pastille pastille--coin">La plus demandée</p>
+                        <h3 class="carte-titre">Agent IA</h3>
+                        <p class="prix">Sur devis</p>
+                        <ul class="coches">
+                            <li>Agent conçu pour votre besoin</li>
+                            <li>Connexion à vos outils existants</li>
+                            <li>Tests et ajustements</li>
+                            <li>Suivi après la mise en service</li>
+                        </ul>
+                        <a class="btn btn--plein" href="#contact">Demander un devis</a>
+                    </article>
+
+                    <article class="carte offre">
+                        <h3 class="carte-titre">Robotique &amp; jeux</h3>
+                        <p class="prix">Sur devis</p>
+                        <ul class="coches">
+                            <li>Robot programmé pour une tâche précise</li>
+                            <li>Jeu vidéo, de l'idée au produit fini</li>
+                            <li>Prototype pour valider le projet</li>
+                        </ul>
+                        <a class="btn btn--plein" href="#contact">Demander un devis</a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== À PROPOS ===== -->
+        <section class="section" id="a-propos">
+            <div class="conteneur">
+                <div class="entete">
+                    <p class="libelle">À propos</p>
+                    <h2 class="titre">Une entreprise technologique congolaise</h2>
+                    <p class="texte texte--grand">
+                        IA-CQAROBOTE BELFORDE réunit en République démocratique
+                        du Congo le développement logiciel, l'intelligence
+                        artificielle et la robotique. Notre ambition : concevoir
+                        ici des solutions utiles, fiables et accessibles.
+                    </p>
+                </div>
+
+                <!-- Emblème : le logo principal entouré du dragon chinois -->
+                <div class="embleme">
+                    <!-- Dragon chinois enroulé en anneau (dessin SVG) -->
+                    <img class="embleme-dragon" src="logo/dragon.svg" alt="Dragon chinois doré enroulé autour du logo">
+                    <!-- Au centre : tête de dragon du logo principal + nom -->
+                    <div class="embleme-centre">
+                        <span class="logo-tete">
+                            <img src="logo/Logo principal@1x.png" alt="Logo IA-CQAROBOTE BELFORDE">
+                        </span>
+                        <p class="embleme-nom">IA-CQAROBOTE</p>
+                        <p class="embleme-sous-nom">Belforde</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT ===== -->
+        <section class="section" id="contact">
+            <div class="conteneur">
+                <div class="carte carte--avant carte--contact">
+                    <h2 class="titre">Parlons de votre projet</h2>
+                    <p class="texte texte--grand">Un agent IA, une application, un jeu ou un robot : écrivez-nous.</p>
+                    <!--  adresse e-mail de l'entreprise -->
+                    <a class="btn btn--plein" href="mailto:iacqarobot09@gmail.com">Nous écrire</a>
+
+                    <!-- WhatsApp : ouvre une discussion avec le numéro de l'entreprise (+243 = RDC) -->
+                    <a class="whatsapp" href="https://wa.me/243896655227" target="_blank" rel="noopener">
+                        <span class="whatsapp-rond">
+                            <svg class="whatsapp-icone" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                            </svg>
+                        </span>
+                        <span class="whatsapp-texte">
+                            <span class="whatsapp-libelle">Discuter sur WhatsApp</span>
+                            <span class="whatsapp-numero">089 665 5227</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== PIED DE PAGE ===== -->
+    <footer class="pied">
+        <div class="conteneur pied-inner">
+            <span class="marque">
+                <span class="logo-tete logo-tete--petit">
+                    <img src="logo/Logo principal@1x.png" alt="">
+                </span>
+                <span>IA-CQAROBOTE BELFORDE</span>
+            </span>
+            <span>République démocratique du Congo · © 2026</span>
+        </div>
+    </footer>
+
+</body>
+</html>
