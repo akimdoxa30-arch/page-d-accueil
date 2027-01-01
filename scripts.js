@@ -57,7 +57,7 @@ document.querySelectorAll('[data-courriel-nom]').forEach((lien) => {
 });
 
 // ===== Mesure d'audience : uniquement avec l'accord du visiteur =====
-const GTM_ID = 'GTM-5Q2M9TWJ';              // identifiant public Google Tag Manager
+const GA_ID = 'G-JEHT1DPC5H';               // identifiant public Google Analytics
 const CLE_CHOIX = 'choix-mesure-audience';  // nom sous lequel le choix est mémorisé
 const DUREE_CHOIX = 180 * 24 * 60 * 60 * 1000; // on redemande après 6 mois
 
@@ -80,16 +80,19 @@ function memoriserChoix(choix) {
     }
 }
 
-// Charge Google Tag Manager (une seule fois)
+// Charge la balise Google (Google Analytics), une seule fois
 let gtmCharge = false;
 function chargerGTM() {
     if (gtmCharge) return;
     gtmCharge = true;
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    // Fonction officielle de Google : elle doit transmettre "arguments" tel quel
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', GA_ID);
     const script = document.createElement('script');
     script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     document.head.appendChild(script);
 }
 

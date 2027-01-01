@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://iacqabelforde.vercel.app/sitemap.xml
+Sitemap: https://iacq.vercel.app/sitemap.xml
